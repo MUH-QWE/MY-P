@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  scanner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web-version/db:/app/web-version/db
+      - ./web-version/reports:/app/web-version/reports
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:./db/custom.db
+    restart: always

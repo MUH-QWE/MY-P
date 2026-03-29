@@ -1,0 +1,24 @@
+{
+  "name": "scanner-complete-package",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web-version",
+    "source-code"
+  ],
+  "description": "Launcher metadata for the security scanner distribution; main app lives in web-version/",
+  "scripts": {
+    "install:web": "npm install --prefix web-version",
+    "dev": "npm run dev --prefix web-version",
+    "start:prod": "npm run start --prefix web-version",
+    "db:generate": "npm run db:generate --prefix web-version",
+    "db:push": "npm run db:push --prefix web-version",
+    "info": "node gen.mjs"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
